@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # "powershell" is the Windows PowerShell 5.1 that ships with Windows, "pwsh" is PowerShell 7.
+  windows-powershell-5:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - shell: powershell
+        run: |
+          $PSVersionTable.PSVersion.ToString()
+          Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester ./test -Output Detailed -CI
+
+  powershell-7:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          $PSVersionTable.PSVersion.ToString()
+          Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester ./test -Output Detailed -CI
+
+  compatibility-rules:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - shell: powershell
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $found = @(Invoke-ScriptAnalyzer ./who-still-sends.ps1 -Settings ./test/PSScriptAnalyzerSettings.psd1)
+          $found | Format-List Line, RuleName, Message
+          if ($found) { exit 1 }
