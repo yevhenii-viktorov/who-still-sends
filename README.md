@@ -89,7 +89,7 @@ Mine adds the downloaded sign-in files, so you get IP addresses without P1. It a
 - How a password shows up in a real SMTP AUTH clients report. I have run the script on one real export, and it had only OAuth senders. If the script meets a label it doesn't know, it lists the sender under "Check". If it doesn't recognise your file at all, please open an issue with the header line, without the rows.
 - Which tab of the sign-in log SMTP sign-ins land in. Microsoft doesn't say, so the script reads both.
 - Whether shared mailboxes are ever in the email app usage report. On the real tenant none of the four was, though one of them had sent over SMTP. The script says "not known" for a mailbox that isn't in it.
-- Windows PowerShell 5.1. I only checked the script against the list of commands it has.
+- Windows PowerShell 5.1 with a real sign-in. All the tests pass in it on Windows, but they sign in to nothing.
 - The sign-in windows Microsoft's two modules open, one after the other. On the real tenant I signed in to both beforehand, and reading from both in one window worked. See [If a sign-in fails](#if-a-sign-in-fails).
 
 ## Tests
